@@ -26,4 +26,9 @@ class User extends Authenticatable
         return $this->hasMany(Post::class);
     }
 
+    public function payments()
+    {
+        return $this->hasMany(\App\Models\Payment::class);
+    }
+
 }
