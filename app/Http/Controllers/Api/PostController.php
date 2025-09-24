@@ -8,10 +8,10 @@ use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
-    // List all posts (with user info)
     public function index()
     {
-        $posts = Post::with('user:id,name,email')->latest()->get();
+        $posts = Post::where('status', true)
+        ->with('user:id,name,email')->latest()->get();
 
         return response()->json([
             'status' => true,
@@ -19,38 +19,50 @@ class PostController extends Controller
         ]);
     }
 
-    // Store new post
     public function store(Request $request)
     {
         $request->validate([
             'title'   => 'required|string|max:255',
             'content' => 'required|string',
-            'status'  => 'boolean',
         ]);
 
-        $post = $request->user()->posts()->create([
+        $user = $request->user();
+
+        $hasPaid = $user->payments()
+            ->where('status', 'paid')
+            ->exists();
+
+        $post = $user->posts()->create([
             'title'   => $request->title,
             'content' => $request->content,
-            'status'  => $request->status ?? false,
+            'status'  => $hasPaid ? true : false,
         ]);
 
         return response()->json([
             'status'  => true,
-            'message' => 'Post created successfully',
+            'message' => $hasPaid
+                ? 'Post created and published (user has paid)'
+                : 'Post created as draft (no successful payment found)',
             'post'    => $post,
         ], 201);
     }
 
-    // Show single post
     public function show(Post $post)
     {
+        if (!$post->status) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Post not found or not published yet',
+            ], 404);
+        }
+    
         return response()->json([
             'status' => true,
             'post'   => $post->load('user:id,name,email'),
         ]);
     }
+    
 
-    // Update post
     public function update(Request $request, Post $post)
     {
         if ($post->user_id !== $request->user()->id) {
@@ -60,10 +72,9 @@ class PostController extends Controller
         $request->validate([
             'title'   => 'sometimes|required|string|max:255',
             'content' => 'sometimes|required|string',
-            'status'  => 'sometimes|boolean',
         ]);
 
-        $post->update($request->only(['title', 'content', 'status']));
+        $post->update($request->only(['title', 'content']));
 
         return response()->json([
             'status'  => true,
@@ -72,7 +83,6 @@ class PostController extends Controller
         ]);
     }
 
-    // Delete post
     public function destroy(Request $request, Post $post)
     {
         if ($post->user_id !== $request->user()->id) {
@@ -86,15 +96,4 @@ class PostController extends Controller
             'message' => 'Post deleted successfully',
         ]);
     }
-
-    public function activePosts()
-    {
-        $posts = Post::where('status', true)->with('user:id,name,email')->latest()->get();
-
-        return response()->json([
-            'status' => true,
-            'posts'  => $posts,
-        ]);
-    }
-
 }

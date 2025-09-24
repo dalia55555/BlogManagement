@@ -34,6 +34,16 @@
                 </a>
             </li>
 
+        </li>
+        <li class="nav-item {{ request()->is('dashboard/admins*') ? 'active' : '' }}">
+            <a href="{{ route('admin.posts.index') }}">
+                <img src="{{ asset('images/admin.svg') }}" alt="posts" class="icon-default" />
+                <img src="{{ asset('images/admin-white.svg') }}" alt="Admins" class="icon-active" />
+                <span class="menu-title text-capitalize" data-i18n="Starter kit">{{ __('posts') }}</span>
+            </a>
+        </li>
+
+
 </li>
 
 

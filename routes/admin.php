@@ -3,14 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Broadcast;
-use App\Http\Controllers\Admin\CityController;
-use App\Http\Controllers\Admin\SosOrderController;
-use App\Http\Controllers\Admin\FamousPlaceController;
-use App\Http\Controllers\Admin\BreakdownLogController;
-use App\Http\Controllers\Admin\CompanyController;
-use App\Http\Controllers\Admin\SmsProviderController;
-use App\Http\Controllers\Admin\TempUploadController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -34,6 +26,10 @@ Route::group(['middleware' => ['auth:admin', 'localization']], function () {
     Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
     Route::resources([
         'admins' => AdminController::class,
+        'posts' => PostController::class,
     ]);
+
+    Route::patch('posts/{post}/change-status', [PostController::class, 'changeStatus'])
+    ->name('posts.changeStatus');
 });
 
