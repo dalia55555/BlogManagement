@@ -1,0 +1,105 @@
+/**
+ * SOS Alerts CSS
+ *
+ * Custom styles for SOS alerts in the admin dashboard
+ */
+
+/* SOS Notification Counter */
+#sos-notification-counter {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #ff3636;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    animation: pulse 1.5s infinite;
+    z-index: 999;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Center the SweetAlert content */
+.custom-swal {
+    text-align: center !important;
+}
+
+/* Center the title */
+.text-center {
+    text-align: center !important;
+}
+
+/* Center the buttons */
+.justify-content-center {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
+
+/* Make the SweetAlert popup more prominent */
+.swal2-popup {
+    border-radius: 10px !important;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Style the SweetAlert title */
+.swal2-title {
+    font-weight: bold !important;
+    color: #d33 !important;
+}
+
+/* Style the SweetAlert content */
+.swal2-html-container {
+    margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
+}
+
+/* Style the SweetAlert buttons */
+.swal-button {
+    border-radius: 5px !important;
+    padding: 10px 20px !important;
+    font-weight: bold !important;
+    margin: 0 5px !important;
+}
+
+/* Confirm button (View Order Details) */
+.swal2-confirm.swal-button {
+    background-color: #d33 !important;
+    color: white !important;
+}
+
+/* Cancel button (Close Alert) */
+.swal2-cancel.swal-button {
+    background-color: #3085d6 !important;
+    color: white !important;
+}
+
+/* Center the buttons container */
+.swal2-actions {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+
+/* Style the SweetAlert timer */
+.swal2-timer-progress-bar {
+    background-color: #d33 !important;
+}

@@ -1,0 +1,109 @@
+/* Custom styles for driver observer */
+
+/* Define CSS variables for consistent colors and values */
+:root {
+    --white: #fff;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --primary-spacing: 0.5rem;
+    --secondary-spacing: 1rem;
+    --border-radius: 5px;
+}
+
+/* ===== Map Layout Components ===== */
+/* Map container styles */
+#map-container {
+    height: 600px;
+    position: relative;
+}
+
+/* Map controls positioning */
+#map-controls {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1001; /* Control layering on the map */
+}
+
+/* Map legend styling */
+#map-legend {
+    position: absolute;
+    bottom: 30px;
+    left: 10px;
+    z-index: 1000;
+    background-color: var(--white);
+    padding: var(--secondary-spacing);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+/* ===== Info Windows and Markers ===== */
+/* Info window content styling */
+.info-window {
+    padding: var(--primary-spacing);
+    max-width: 250px;
+}
+
+/* Change cursor to pointer when hovering over markers */
+.gm-style img[src*="car-"] {
+    cursor: pointer; /* Removed !important for better maintainability */
+}
+
+/* ===== Trip Details Styling ===== */
+/* Trip details container */
+.trip-details-container {
+    padding: var(--secondary-spacing);
+}
+
+/* ===== Flex Layout Components ===== */
+/* Common flex layout for driver info and legend items */
+.driver-info,
+.legend-item {
+    display: flex;
+    align-items: center;
+}
+
+/* Additional spacing for legend items */
+.legend-item {
+    margin-bottom: var(--primary-spacing);
+}
+
+/* ===== Driver Information Styling ===== */
+/* Driver profile image styling */
+.driver-info img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: var(--secondary-spacing);
+}
+
+/* Margin helper class - more descriptive than ml-2 */
+.driver-info .margin-left-small {
+    margin-left: var(--primary-spacing);
+}
+
+/* Legacy support for existing ml-2 class */
+.driver-info .ml-2 {
+    margin-left: var(--primary-spacing);
+}
+
+/* ===== Legend Styling ===== */
+/* Legend color indicators */
+.legend-color {
+    width: 20px;
+    height: 3px;
+    margin-right: var(--primary-spacing);
+}
+
+/* Dashed line styling for legend */
+.legend-dash {
+    border-top: 2px dashed;
+}
+
+/* ===== Notification Styling ===== */
+/* Toast notification positioning */
+.toast {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
